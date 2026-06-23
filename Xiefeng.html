@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>谢枫 - 产品经理简历</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --accent: #7c3aed;
+    --accent-light: #f5f3ff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --tag-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.04), 0 2px 4px rgba(0,0,0,.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #eef1f5;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 24px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Header Card ── */
+  .header-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  .avatar {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .header-info h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .header-info .subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .contact-row span {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .contact-row .contact-icon {
+    width: 18px; height: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--primary);
+  }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    box-shadow: var(--shadow-md);
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* ── Profile ── */
+  .profile-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .profile-highlights {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .profile-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -20px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary);
+    z-index: 1;
+  }
+  .timeline-dot.current {
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 2px var(--accent); }
+    50% { box-shadow: 0 0 0 6px rgba(124,58,237,.25); }
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .timeline-company {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timeline-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--tag-bg);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  .timeline-date.current-date {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .timeline-role {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .timeline-list {
+    list-style: none;
+    padding: 0;
+  }
+  .timeline-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 3px 0 3px 18px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .timeline-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  /* ── Metrics Grid ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .metric-card {
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* ── Skills ── */
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--tag-bg);
+    color: var(--text-secondary);
+    cursor: default;
+    transition: all .2s;
+  }
+  .skill-badge:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .skill-badge.highlight {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* ── Education ── */
+  .edu-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .edu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .edu-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── Two Column ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── Footer ── */
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .container { gap: 14px; }
+    .header-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 28px 20px;
+      gap: 16px;
+    }
+    .contact-row { justify-content: center; }
+    .two-col { grid-template-columns: 1fr; }
+    .header-info h1 { font-size: 24px; }
+    .section-card { padding: 20px; }
+    .timeline-header { flex-direction: column; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { gap: 12px; max-width: 100%; }
+    .section-card, .header-card { box-shadow: none; border: 1px solid var(--border); page-break-inside: avoid; }
+    .timeline-dot.current { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══════ Header ═══════ -->
+  <div class="header-card">
+    <div class="avatar">谢枫</div>
+    <div class="header-info">
+      <h1>谢 枫</h1>
+      <div class="subtitle">互联网产品经理 · 8年经验 · AI赋能实践者</div>
+      <div class="contact-row">
+        <span>
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          1994 年
+        </span>
+        <span>
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          13875193214
+        </span>
+        <span>
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          804619422@qq.com
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ Personal Profile ═══════ -->
+  <div class="section-card">
+    <div class="section-title">个人概述</div>
+    <p class="profile-text">
+      8年产品经验，深耕B端/SaaS、G端、物流、体育信息化等领域。擅长复杂业务逻辑梳理、多角色平台架构设计，具备从0到1及规模化增长的全周期产品能力。善于使用AI工具与vibe coding方式赋能工作，探索AI时代产品工作新范式。
+    </p>
+    <div class="profile-highlights">
+      <span class="profile-tag">复杂逻辑拆解</span>
+      <span class="profile-tag">AI 赋能工作流</span>
+      <span class="profile-tag">Vibe Coding</span>
+      <span class="profile-tag">多角色平台架构</span>
+      <span class="profile-tag">B端 & G端产品</span>
+      <span class="profile-tag">0-1 全周期</span>
+    </div>
+  </div>
+
+  <!-- ═══════ Core Metrics ═══════ -->
+  <div class="section-card">
+    <div class="section-title">关键数据</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">8+</div>
+        <div class="metric-label">年产品经验</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">200万+</div>
+        <div class="metric-label">C端用户规模</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">1,688</div>
+        <div class="metric-label">服务学校/体校</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">6万+</div>
+        <div class="metric-label">运动员数据采集</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">35,490</div>
+        <div class="metric-label">平台注册指导员</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ Work Experience ═══════ -->
+  <div class="section-card">
+    <div class="section-title">工作经历</div>
+    <div class="timeline">
+
+      <!-- Job 5: Current -->
+      <div class="timeline-item">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-header">
+          <span class="timeline-company">长沙昂晟信息科技有限公司</span>
+          <span class="timeline-date current-date">2025.08 - 至今</span>
+        </div>
+        <div class="timeline-role">产品经理</div>
+        <div class="timeline-desc">负责智慧物业系统与网约车内部管理系统两条产品线。</div>
+        <ul class="timeline-list">
+          <li><strong>智慧物业系统：</strong>针对物业服务中内部运营和客户服务的管理及业务需求，通过客户服务线上化、项目/人/设备/空间/资产台账全面线上管理，达到提升管理、效率与服务品质的目的。</li>
+          <li><strong>融宜网约车内部管理系统：</strong>结合现有业务流程，设计车辆管理（一车一档，全生命周期9种状态流转）、司机服务（档案、分类培训）、账期管理、成本核算、账单管理、结算审核等核心模块。</li>
+        </ul>
+      </div>
+
+      <!-- Job 4 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <span class="timeline-company">湖南正起高科科技有限公司</span>
+          <span class="timeline-date">2023.09 - 2025.07</span>
+        </div>
+        <div class="timeline-role">产品经理</div>
+        <div class="timeline-desc">负责长沙市体育局两大核心数字化平台。</div>
+        <ul class="timeline-list">
+          <li><strong>长沙市体育训练竞赛系统：</strong>承接长沙市体育局数字化改革需求，打造全市青少年专业赛事管理平台，支撑篮球/田径/游泳等各类市级赛事全流程线上化，服务对象覆盖全市1688所中小学及体校，采集运动员数据达6万。累计服务9场市级赛事，其中田径赛事超3万人参与，包括正在进行中的2025年市运动会各项赛事。</li>
+          <li><strong>长沙市社会体育指导员信息管理平台：</strong>通过移动互联网及大数据能力打造"平台+服务"的多层级数据综合服务平台。由"社会体育指导员之家"小程序和后台管理系统构成。平台注册各级社会体育指导员35,490人，累计自发志愿活动32,773次，登记全民健身站点1,295处。</li>
+        </ul>
+      </div>
+
+      <!-- Job 3 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <span class="timeline-company">湖南小奔体育科技有限公司</span>
+          <span class="timeline-date">2022.05 - 2023.07</span>
+        </div>
+        <div class="timeline-role">产品经理</div>
+        <div class="timeline-desc">负责小奔运动小程序——中小学生智慧体育服务平台。</div>
+        <ul class="timeline-list">
+          <li>以体育家庭作业和云赛活动为切入点，提高中小学生身体健康，培养学生运动习惯，提高运动能力，通过平台帮助学校实现"教会、勤练、常赛"的体育教学方式。</li>
+          <li>小程序承载家长、老师、教育局等多个角色端口，注册用户数达到200万+。</li>
+          <li>平台举办的湖南省2023年中小学生"绳采飞扬"系列活动，参赛学生数达到20万+。</li>
+        </ul>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <span class="timeline-company">深圳中青宝互动网络股份有限公司</span>
+          <span class="timeline-date">2020.03 - 2022.03</span>
+        </div>
+        <div class="timeline-role">产品经理</div>
+        <div class="timeline-desc">负责三款B端/G端产品线。</div>
+        <ul class="timeline-list">
+          <li><strong>宝腾智优维（数据中心运维管理系统）：</strong>面向数据中心运维场景的综合管理平台。</li>
+          <li><strong>智慧党建（综合性党建工作平台）：</strong>为党建工作提供数字化解决方案。</li>
+          <li><strong>云灾备（数据灾备保护系统）：</strong>为企业级数据灾备提供产品化保护系统。</li>
+        </ul>
+      </div>
+
+      <!-- Job 1 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <span class="timeline-company">湖南天骄物流科技有限公司</span>
+          <span class="timeline-date">2017.07 - 2019.06</span>
+        </div>
+        <div class="timeline-role">产品经理</div>
+        <div class="timeline-desc">负责网络货运管理系统及"牛运"APP——基于互联网的车货匹配物流平台。</div>
+        <ul class="timeline-list">
+          <li>"牛运"APP司机端/货主端日常产品规划和迭代。</li>
+          <li>根据项目流程搭建财务和客服管理系统以及运单管理系统。</li>
+          <li>根据货物类型和车辆类型建立匹配机制，增加车货匹配成功率。</li>
+          <li>针对物流业务设计调度中心等后台操作系统。</li>
+          <li>进行用户使用场景调查，收集产品需求和优化业务流程。</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ Skills & Education Two-Column ═══════ -->
+  <div class="two-col">
+    <!-- Skills -->
+    <div class="section-card">
+      <div class="section-title">技能标签</div>
+      <div class="skills-row">
+        <span class="skill-badge">产品规划</span>
+        <span class="skill-badge">需求分析</span>
+        <span class="skill-badge">B端设计</span>
+        <span class="skill-badge">G端设计</span>
+        <span class="skill-badge">小程序</span>
+        <span class="skill-badge">后台系统</span>
+        <span class="skill-badge">数据驱动</span>
+        <span class="skill-badge">用户研究</span>
+        <span class="skill-badge">业务建模</span>
+        <span class="skill-badge">物流平台</span>
+        <span class="skill-badge">赛事管理</span>
+        <span class="skill-badge">物业管理</span>
+        <span class="skill-badge highlight">AI 工具链</span>
+        <span class="skill-badge highlight">Vibe Coding</span>
+        <span class="skill-badge">车货匹配</span>
+        <span class="skill-badge">多角色架构</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section-card">
+      <div class="section-title">教育背景</div>
+      <div class="edu-row">
+        <div class="edu-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 4 6 4s6-2 6-4v-5"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:14px;">衡阳师范学院</div>
+          <div style="font-size:13px;color:var(--text-secondary);">城乡规划管理 · 全日制本科 · 2016年毕业</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">感谢您花时间阅读我的简历 · 期待与您进一步交流</div>
+
+</div>
+
+</body>
+</html>
